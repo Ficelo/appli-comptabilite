@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
-import {fileDataService} from "../services/fileData.service";
+import {fileDataService} from "../../services/fileData.service";
 import {ChartModule} from "primeng/chart";
-import {CategoriesEnum} from "../enums/categories.enum";
+import {CategoriesEnum} from "../../enums/categories.enum";
 import {Button} from "primeng/button";
 import {MessageService} from "primeng/api";
 import {Clipboard} from '@angular/cdk/clipboard';

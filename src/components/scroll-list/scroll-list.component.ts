@@ -4,9 +4,9 @@ import {CardModule} from "primeng/card";
 import {NgForOf} from "@angular/common";
 import {PanelModule} from "primeng/panel";
 import {DropdownModule} from "primeng/dropdown";
-import {fileDataService} from "../services/fileData.service";
+import {fileDataService} from "../../services/fileData.service";
 import {of} from "rxjs";
-import {CategoriesEnum} from "../enums/categories.enum";
+import {CategoriesEnum} from "../../enums/categories.enum";
 import {FormsModule} from "@angular/forms";
 
 @Component({

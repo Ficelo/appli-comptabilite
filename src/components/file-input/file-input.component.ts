@@ -1,7 +1,7 @@
 import {Component, Output, ViewChild} from '@angular/core';
 import {FileUpload, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule} from "primeng/fileupload";
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {fileDataService} from "../services/fileData.service";
+import { fileDataService } from '../../services/fileData.service';
 
 @Component({
   selector: 'app-file-input',

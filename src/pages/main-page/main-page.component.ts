@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import {ScrollListComponent} from "../scroll-list/scroll-list.component";
-import {FileInputComponent} from "../file-input/file-input.component";
-import {StatsComponent} from "../stats/stats.component";
+import { ScrollListComponent } from '../../components/scroll-list/scroll-list.component';
+import { FileInputComponent } from '../../components/file-input/file-input.component';
+import { StatsComponent } from '../../components/stats/stats.component';
+
 
 @Component({
   selector: 'app-main-page',
