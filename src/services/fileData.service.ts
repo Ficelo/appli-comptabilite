@@ -1,11 +1,14 @@
 import {Injectable} from "@angular/core";
 import {CategoriesEnum} from "../enums/categories.enum";
+import { DbClientService } from "./db-client.service";
 
 @Injectable({
   providedIn: "root"
 })
 export class fileDataService {
   private data : any[] = [];
+
+  constructor(private dBClient: DbClientService) {}
 
   getData() : any[] {
     return this.data;
@@ -19,6 +22,7 @@ export class fileDataService {
 
   updateData(updatedAction: any, index: number) {
     this.data[index] = updatedAction;
+    const updatedDbAction = this.dBClient.updateExpenseByName(updatedAction);
   }
 
   getDepenseCategorie(categorie : CategoriesEnum) {
