@@ -22,7 +22,16 @@ export class fileDataService {
 
   updateData(updatedAction: any, index: number) {
     this.data[index] = updatedAction;
-    const updatedDbAction = this.dBClient.updateExpenseByName(updatedAction);
+    console.log("updatedAction: ", updatedAction);
+    const newExpense = {
+      category: updatedAction.Categorie as string,
+      name: updatedAction["Libelle simplifie"] as string
+    };
+    const updatedDbAction = this.dBClient.updateExpenseByName(newExpense).subscribe({
+      next: result => console.log("Result: ", result),
+      error: err => console.error("Error: ", err),
+      complete: () => console.log("Completed")
+    });
   }
 
   getDepenseCategorie(categorie : CategoriesEnum) {

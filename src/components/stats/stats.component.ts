@@ -129,11 +129,11 @@ export class StatsComponent implements OnInit {
         let montant = parseFloat(action["Debit"].replace(",", "."));
         let categorie: string = action["Categorie"];
         if (Object.values(CategoriesEnum).includes(categorie as CategoriesEnum)) {
-          console.log("categorie before : ", this.categoryDictionary[categorie as CategoriesEnum])
+          //console.log("categorie before : ", this.categoryDictionary[categorie as CategoriesEnum])
           this.categoryDictionary[categorie as CategoriesEnum] += montant;
-          console.log("categorie after : ", this.categoryDictionary[categorie as CategoriesEnum])
+          //console.log("categorie after : ", this.categoryDictionary[categorie as CategoriesEnum])
         } else {
-          console.warn(`Invalid category: ${categorie}`);
+          //console.warn(`Invalid category: ${categorie}`);
         }
       }
     }

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { firstValueFrom, Observable, switchMap, take } from 'rxjs';
+import { defaultIfEmpty, first, firstValueFrom, Observable, switchMap, take, tap } from 'rxjs';
 import { Expense } from '../types/expenses';
 
 @Injectable({
@@ -25,7 +25,7 @@ export class DbClientService {
   }
 
   getExpenseByName(name: string): Observable<Expense> {
-    return this.http.get<Expense>(this.expensesUrl + `/${name}`);
+    return this.http.get<Expense>(this.expensesUrl + `/name/${name}`);
   }
 
   createExpense(expense: Expense): Observable<Expense> {
@@ -33,15 +33,25 @@ export class DbClientService {
   }
 
   updateExpense(expense: Expense): Observable<Expense> {
-    return this.http.put<Expense>(this.expensesUrl + `${expense.id}`, expense);
+    return this.http.put<Expense>(this.expensesUrl + `/${expense.id}`, expense);
   }
 
   updateExpenseByName(expense: Expense): Observable<Expense> {
+    console.log("Updating expense");
     return this.getExpenseByName(expense.name).pipe(
-      take(1),
+      tap(value => console.log("found expense: ", value)),
+      defaultIfEmpty(null),
+      first(),
       switchMap(originalExpense => {
-        expense.id = originalExpense.id;
-        return this.updateExpense(expense);
+        console.log(originalExpense);
+        if (originalExpense) {
+          expense.id = originalExpense.id;
+          console.log("updating the og expense: ", originalExpense);
+          return this.updateExpense(expense);
+        } else {
+          console.log("creating a new expense", expense);
+          return this.createExpense(expense);
+        }
       })
     );
   }
