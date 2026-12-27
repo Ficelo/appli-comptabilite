@@ -2,6 +2,8 @@ import {Component, Output, ViewChild} from '@angular/core';
 import {FileUpload, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule} from "primeng/fileupload";
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import { fileDataService } from '../../services/fileData.service';
+import { DbClientService } from '../../services/db-client.service';
+import { Expense } from '../../types/expenses';
 
 @Component({
   selector: 'app-file-input',
@@ -20,8 +22,9 @@ export class FileInputComponent {
   reader : FileReader
   csvData: any[] = [];
   csvHeaders: string[] = [];
+  expenses: Expense[] = [];
 
-  constructor(private fb: FormBuilder, private dataService : fileDataService) {
+  constructor(private fb: FormBuilder, private dataService : fileDataService, private dbClient: DbClientService) {
     this.reader = new FileReader();
 
     this.reader.onload = (event: any) => {
@@ -33,6 +36,8 @@ export class FileInputComponent {
     this.reader.onerror = (event) => {
       console.error('Error reading file:', event);
     };
+
+
   }
   ngOnInit() {
     this.form = this.fb.group({
@@ -74,11 +79,25 @@ export class FileInputComponent {
         result.push(obj);
       }
     }
-
     this.csvData = result;
+    this.replaceCSVData();
     //console.log('CSV Data:', this.csvData);
     this.dataService.setData(this.csvData);
-    //console.log(this.dataService.getData())
   }
 
+  replaceCSVData() {
+    this.dbClient.getExpenses().subscribe({
+      next: result => {
+        for (let item of this.csvData) {
+          result.map(exp => {
+            console.log(item["Libelle simplifie"]);
+            if (exp.name == item["Libelle simplifie"]) {
+              item["Categorie"] = exp.category;
+              return item;
+            }
+          });
+        }
+      }
+    });
+  }
 }
